@@ -20,7 +20,8 @@ int calculateDamage(char atk_elem, char def_elem, int base_atk) {
 
 
 void startBattle(player* p, monster* m) {
-	printf("\n [%s(속성)]과(와) 몬스터[%s(속성)]의 전투가 시작됐다!!\n", (*p).name,(*p).element, (*m).name, (*m).element);
+	printf("\n [%s(%c)]과(와) 몬스터[%s(%c)]의 전투가 시작됐다!!\n",
+		(*p).name, (*p).element, (*m).name, (*m).element);
 	int turn = 1;
 	while (1) {
 		int p_dmg = calculateDamage((*p).element, (*m).element, (*p).atk);
