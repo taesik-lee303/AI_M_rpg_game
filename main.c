@@ -16,7 +16,7 @@ int main() {
     inputPlayerElement(&player);
 
     startBattle(&player, &monster);
-
+    showInventory(&player);
     return 0;
 }
     
