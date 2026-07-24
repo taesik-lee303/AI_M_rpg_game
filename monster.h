@@ -3,7 +3,7 @@
 
 typedef struct {
 	char name[20];
-	char element[10];
+	char element;
 	int level;
 	int hp;
 	int atk;

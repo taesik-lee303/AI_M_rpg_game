@@ -6,11 +6,12 @@ typedef struct {
 	int hp;
 	int max_hp;
 	int atk;
-
+	char element;
 
 }player;
 
 void initPlayer(player *p);
 void inputPlayerName(player *p);
+void inputPlayerElement(player *p);
 
 #endif
