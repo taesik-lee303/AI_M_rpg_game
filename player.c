@@ -114,7 +114,7 @@ void equipItem(player* p) {
     for (int i = 0; i < (*p).item_count; i++) {
         if ((*p).inventory[i].is_equipped == 1 && (*p).inventory[i].type == (*selected).type) {
             (*p).inventory[i].is_equipped = 0;
-            printf("[정보] 기존에 장착 중이던 [%s]을 해제했습니다.\n", (*p).inventory);
+            printf("[정보] 기존에 장착 중이던 [%s]을 해제했습니다.\n", (*p).inventory[i].name);
 
         }
     }
@@ -131,8 +131,8 @@ void unequipItem(player* p) {
 
     for (int i = 0; i < (*p).item_count; i++) {
         if (p->inventory[i].is_equipped == 1) {
-            char* type_str = (p->inventory->type == 1) ? "무기" : "방어구";
-            char* stat_str = (p->inventory->type == 1) ? "공격력" : "방어력";
+            char* type_str = (p->inventory[i].type == 1) ? "무기" : "방어구";
+            char* stat_str = (p->inventory[i].type == 1) ? "공격력" : "방어력";
 
             printf("%d. [%s] %s (능력치: +%d)\n", equipped_count + 1, type_str, p->inventory[i].name, p->inventory[i].value);
 
@@ -219,4 +219,3 @@ void checkJobChange(player* p) {
         }
     }
 }
-

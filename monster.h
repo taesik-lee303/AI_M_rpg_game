@@ -4,7 +4,7 @@
 #include <string.h>
 
 typedef struct {
-	char name[20];
+	char name[100];
 	char element;
 	int level;
 	int hp;

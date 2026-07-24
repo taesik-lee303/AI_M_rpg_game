@@ -3,7 +3,7 @@
 #include "item.h"
 
 typedef struct {
-	char name[20];
+	char name[100];
 	int hp;
 	int max_hp;
 	int atk;

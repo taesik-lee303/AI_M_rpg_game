@@ -1,55 +1,71 @@
 #include "monster.h"
 #include <string.h>
+#include <stdlib.h>
 
 void initMonster(monster* m) {
-	strcpy((*m).name, "ìŠ¬ë¼ì„");
-	(*m).hp = 60;
-	(*m).atk= 10;
-	(*m).element = 'W';
-	
+	int choice = rand() % 100;
+
+	if (choice < 50) {
+		strcpy(m->name, "½½¶óÀÓ");
+		m->hp = 60;
+		m->atk = 10;
+		m->element = 'W';
+	}
+	else if (choice < 90) {
+		strcpy(m->name, "°íºí¸°");
+		m->hp = 100;
+		m->atk = 20;
+		m->element = 'A';
+	}
+	else {
+		strcpy(m->name, "»ø·¯¸à´õ");
+		m->hp = 200;
+		m->atk = 50;
+		m->element = 'F';
+	}
 }
 
 int getMonsterDrop(monster* m, item* dropped_item) {
-	// 1. 50% í™•ë¥ ë¡œ ë“œë¡­ ì—¬ë¶€ ê²°ì • (0ì´ë©´ ê½, 1ì´ë©´ ë“œë¡­ ì„±ê³µ)
+	// 1. 50% È®·ü·Î µå·Ó ¿©ºÎ °áÁ¤ (0ÀÌ¸é ²Î, 1ÀÌ¸é µå·Ó ¼º°ø)
 	int drop_chance = rand() % 2;
 	if (drop_chance == 0) return 0;
 
 	int choice = rand() % 2;
 
-	// 2. ê´„í˜¸ ìœ„ì¹˜ ìˆ˜ì •! (strcmp í•¨ìˆ˜ì˜ ì¸ìë¥¼ ë¨¼ì € ë‹«ì•„ì¤Œ)
-	if (strcmp(m->name, "ìŠ¬ë¼ì„") == 0) {
-		if (choice == 0) { // ë¬´ê¸° ë“œë¡­
+	// 2. °ıÈ£ À§Ä¡ ¼öÁ¤! (strcmp ÇÔ¼öÀÇ ÀÎÀÚ¸¦ ¸ÕÀú ´İ¾ÆÁÜ)
+	if (strcmp(m->name, "½½¶óÀÓ") == 0) {
+		if (choice == 0) { // ¹«±â µå·Ó
 			int weapon = rand() % 100;
 			if (weapon < 60) {
-				strcpy(dropped_item->name, "ìŠ¬ë¼ì„ ëˆì©Œì–µ ì¹¼");
+				strcpy(dropped_item->name, "½½¶óÀÓ²öÂ¼¾ïÄ®");
 				dropped_item->type = 1;
 				dropped_item->value = 5;
 			}
 			else if (weapon < 95) {
-				strcpy(dropped_item->name, "ëˆì ê±°ë¦¬ëŠ” ìŠ¤íƒœí”„");
+				strcpy(dropped_item->name, "²öÀû°Å¸®´Â½ºÅÂÇÁ");
 				dropped_item->type = 1;
 				dropped_item->value = 7;
 			}
 			else {
-				strcpy(dropped_item->name, "ìŠ¤ì„ë¼ì„ì™•ì˜ í•œ");
+				strcpy(dropped_item->name, "½ºÀ»¶óÀÓ¿ÕÀÇÇÑ");
 				dropped_item->type = 1;
 				dropped_item->value = 0;
 			}
 		}
-		else { // ë°©ì–´êµ¬ ë“œë¡­
+		else { // ¹æ¾î±¸ µå·Ó
 			int armor = rand() % 100;
 			if (armor < 60) {
-				strcpy(dropped_item->name, "ìŠ¬ë¼ì„ ëˆì©Œì–µ ì‹ ë°œ");
+				strcpy(dropped_item->name, "½½¶óÀÓ²öÂ¼¾ï½Å¹ß");
 				dropped_item->type = 0;
 				dropped_item->value = 5;
 			}
 			else if (armor < 95) {
-				strcpy(dropped_item->name, "ëˆì ê±°ë¦¬ëŠ” ì…”ì¸ ");
+				strcpy(dropped_item->name, "²öÀû°Å¸®´Â¼ÅÃ÷");
 				dropped_item->type = 0;
 				dropped_item->value = 7;
 			}
 			else {
-				strcpy(dropped_item->name, "ìŠ¤ì„ë¼ì„ì™•ì˜ ê°‘ì˜·");
+				strcpy(dropped_item->name, "½ºÀ»¶óÀÓ¿ÕÀÇ°©¿Ê");
 				dropped_item->type = 0;
 				dropped_item->value = 30;
 			}
@@ -57,8 +73,88 @@ int getMonsterDrop(monster* m, item* dropped_item) {
 
 
 		dropped_item->is_equipped = 0;
-		return 1; // ì•„ì´í…œ ìƒì„± ì„±ê³µ ì‹œ 1 ë°˜í™˜
-	
+		return 1; // ¾ÆÀÌÅÛ »ı¼º ¼º°ø ½Ã 1 ¹İÈ¯
+	}
+	else if (strcmp(m->name, "°íºí¸°") == 0) {
+		if (choice == 0) { // ¹«±â µå·Ó
+			int weapon = rand() % 100;
+			if (weapon < 60) {
+				strcpy(dropped_item->name, "°íºí¸°ÀÇÃ´Ãß");
+				dropped_item->type = 1;
+				dropped_item->value = 7;
+			}
+			else if (weapon < 95) {
+				strcpy(dropped_item->name, "ÇåÈ°");
+				dropped_item->type = 1;
+				dropped_item->value = 10;
+			}
+			else {
+				strcpy(dropped_item->name, "°íºí¸°¿ÕÀÇ´ë°Ë");
+				dropped_item->type = 1;
+				dropped_item->value = 30;
+			}
+		}
+		else { // ¹æ¾î±¸ µå·Ó
+			int armor = rand() % 100;
+			if (armor < 60) {
+				strcpy(dropped_item->name, "³°Àº°¡Á×Á¡ÆÛ");
+				dropped_item->type = 0;
+				dropped_item->value = 10;
+			}
+			else if (armor < 95) {
+				strcpy(dropped_item->name, "³ì½¼¼èÅõ±¸");
+				dropped_item->type = 0;
+				dropped_item->value = 20;
+			}
+			else {
+				strcpy(dropped_item->name, "°íºí¸°¿ÕÀÇ¿Õ°ü");
+				dropped_item->type = 0;
+				dropped_item->value = 20;
+			}
+		}
+		dropped_item->is_equipped = 0;
+		return 1; // ¾ÆÀÌÅÛ »ı¼º ¼º°ø ½Ã 1 ¹İÈ¯
+	}
+
+	else if (strcmp(m->name, "»ø·¯¸à´õ") == 0) {
+		if (choice == 0) { // ¹«±â µå·Ó
+			int weapon = rand() % 100;
+			if (weapon < 60) {
+				strcpy(dropped_item->name, "ºÒÅ¸´ÂÁ¤¼ö");
+				dropped_item->type = 1;
+				dropped_item->value = 15;
+			}
+			else if (weapon < 95) {
+				strcpy(dropped_item->name, "ºÒ²ÉÁöÆÎÀÌ");
+				dropped_item->type = 1;
+				dropped_item->value = 30;
+			}
+			else {
+				strcpy(dropped_item->name, "µå·¡°ïÀÇº¸ÁÖ");
+				dropped_item->type = 1;
+				dropped_item->value = 60;
+			}
+		}
+		else { // ¹æ¾î±¸ µå·Ó
+			int armor = rand() % 100;
+			if (armor < 60) {
+				strcpy(dropped_item->name, "Áú±ä°¡Á×");
+				dropped_item->type = 0;
+				dropped_item->value = 15;
+			}
+			else if (armor < 95) {
+				strcpy(dropped_item->name, "ºÒÅ¸´ÂÀå°©");
+				dropped_item->type = 0;
+				dropped_item->value = 25;
+			}
+			else {
+				strcpy(dropped_item->name, "»ç¶óÁ®¹ö¸°¿ëÀÇºñ´Ã");
+				dropped_item->type = 0;
+				dropped_item->value = 1000;
+			}
+		}
+		dropped_item->is_equipped = 0;
+		return 1; // ¾ÆÀÌÅÛ »ı¼º ¼º°ø ½Ã 1 ¹İÈ¯
 	}
 
 	

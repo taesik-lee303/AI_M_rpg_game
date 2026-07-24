@@ -126,7 +126,7 @@ void startBattle(player* p, monster* m) {
         }
         int armor_def = 0;
         for (int i = 0; i < (*p).item_count; i++) {
-            if ((*p).inventory[i].is_equipped == 1 && (*p).inventory[i].type == 2) {
+			if ((*p).inventory[i].is_equipped == 1 && (*p).inventory[i].type == 0) {
                 armor_def = (*p).inventory[i].value;
                 break;
             }
