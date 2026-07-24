@@ -1,0 +1,21 @@
+﻿#include <stdio.h>
+#include "player.h"
+#include "monster.h"
+#include "battle.h"
+#include <string.h>
+
+
+int main() {
+    player player;
+    monster monster;
+
+    initPlayer(&player);
+    initMonster(&monster);
+
+    inputPlayerName(&player);
+
+    startBattle(&player, &monster);
+
+    return 0;
+}
+    
