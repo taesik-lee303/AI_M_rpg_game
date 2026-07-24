@@ -13,6 +13,7 @@ int main() {
     initMonster(&monster);
 
     inputPlayerName(&player);
+    inputPlayerElement(&player);
 
     startBattle(&player, &monster);
 
