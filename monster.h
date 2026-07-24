@@ -1,5 +1,7 @@
 #ifndef MONSTER_H
 #define MONSTER_H
+#include "item.h"
+#include <string.h>
 
 typedef struct {
 	char name[20];
@@ -13,5 +15,7 @@ typedef struct {
 }monster;
 
 void initMonster(monster* m);
+
+int getMonsterDrop(monster* m, item* dropped_item);
 
 #endif
